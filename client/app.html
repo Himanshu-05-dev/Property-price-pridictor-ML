@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangalore Home Price Predictor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="app-container">
+        <div class="card">
+            <!-- Header -->
+            <div class="card-header">
+                <div class="logo">
+                    <span class="icon">🏘️</span>
+                    <h1>PropValuate</h1>
+                </div>
+                <p class="subtitle">Bangalore Real Estate Price Predictor</p>
+            </div>
+
+            <!-- Form -->
+            <form class="main-form" onsubmit="return false;">
+                <!-- Area -->
+                <div class="input-group">
+                    <label for="uiSqft">Area (Square Feet)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix-icon">📐</span>
+                        <input class="area" type="number" id="uiSqft" name="Squareft" value="1000" placeholder="e.g. 1200">
+                    </div>
+                </div>
+
+                <!-- BHK Selection -->
+                <div class="input-group">
+                    <label>BHK (Bedrooms)</label>
+                    <div class="switch-field">
+                        <input type="radio" id="radio-bhk-1" name="uiBHK" value="1">
+                        <label for="radio-bhk-1">1</label>
+                        
+                        <input type="radio" id="radio-bhk-2" name="uiBHK" value="2" checked>
+                        <label for="radio-bhk-2">2</label>
+                        
+                        <input type="radio" id="radio-bhk-3" name="uiBHK" value="3">
+                        <label for="radio-bhk-3">3</label>
+                        
+                        <input type="radio" id="radio-bhk-4" name="uiBHK" value="4">
+                        <label for="radio-bhk-4">4</label>
+                        
+                        <input type="radio" id="radio-bhk-5" name="uiBHK" value="5">
+                        <label for="radio-bhk-5">5</label>
+                    </div>
+                </div>
+
+                <!-- Bathrooms Selection -->
+                <div class="input-group">
+                    <label>Bathrooms</label>
+                    <div class="switch-field">
+                        <input type="radio" id="radio-bath-1" name="uiBathrooms" value="1">
+                        <label for="radio-bath-1">1</label>
+                        
+                        <input type="radio" id="radio-bath-2" name="uiBathrooms" value="2" checked>
+                        <label for="radio-bath-2">2</label>
+                        
+                        <input type="radio" id="radio-bath-3" name="uiBathrooms" value="3">
+                        <label for="radio-bath-3">3</label>
+                        
+                        <input type="radio" id="radio-bath-4" name="uiBathrooms" value="4">
+                        <label for="radio-bath-4">4</label>
+                        
+                        <input type="radio" id="radio-bath-5" name="uiBathrooms" value="5">
+                        <label for="radio-bath-5">5</label>
+                    </div>
+                </div>
+
+                <!-- Location Select -->
+                <div class="input-group">
+                    <label for="uiLocations">Select Location</label>
+                    <div class="select-wrapper">
+                        <span class="prefix-icon">📍</span>
+                        <select class="location" id="uiLocations">
+                            <option value="" disabled selected>Choose a Location</option>
+                            <option>Electronic City</option>
+                            <option>Rajaji Nagar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button class="submit-btn" onclick="onClickedEstimatePrice()" type="button">
+                    <span>Estimate Property Value</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+
+            <!-- Results Panel -->
+            <div id="uiEstimatedPrice" class="result-card">
+                <div class="result-placeholder">
+                    <span>Enter details and click estimate to view projected price</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
